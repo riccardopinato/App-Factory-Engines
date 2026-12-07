@@ -1,0 +1,27 @@
+name: FFmpeg host baseline (not Android comparison)
+on:
+  pull_request:
+    paths:
+      - "benchmarks/ffmpeg/**"
+      - ".github/workflows/ffmpeg-host-baseline.yml"
+  workflow_dispatch:
+jobs:
+  ffmpeg-host:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host FFmpeg tools
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Run real host baseline (7 samples per operation)
+        run: python3 benchmarks/ffmpeg/host_baseline.py --runs 7 --output benchmark-output/ffmpeg-host.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ffmpeg-host-baseline
+          path: benchmark-output/ffmpeg-host.json
+          if-no-files-found: warn
