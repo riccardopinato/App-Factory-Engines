@@ -1,0 +1,106 @@
+schema_version: 1
+registry_kind: reference_index
+factory_baseline_sha: 814302aedbe1c2de8b7890b7a901ecb7211ef47e
+last_reviewed: "2026-12-07"
+engines:
+  - id: ENG-0001
+    name: FFmpeg
+    family: media
+    kind: third_party
+    status: REFERENCE
+    upstream: https://github.com/FFmpeg/FFmpeg
+    source_reference: https://ffmpeg.org/
+    canonical_evidence: https://github.com/riccardopinato/Idee-app-Archivi-riferimenti/pull/197
+    functions: [transcoding, stream_inspection, thumbnails, audio_extraction]
+    suggested_consumers: [FrameLab, Android-Omni-Cleaner, AppLab, Notes-Ecosistema, Anna-Diary]
+    restrictions: "Licensing depends on exact LGPL/GPL build options and linked components; benchmark native alternatives; no Android build verified."
+  - id: ENG-0002
+    name: Hybrid Local Search
+    family: search-data
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/data/GOLDEN_HYBRID_LOCAL_SEARCH_ENGINE_v1_DRAFT.txt
+    functions: [local_search, lexical_ranking]
+    suggested_consumers: [Notes-Ecosistema, Anna-Diary]
+    restrictions: "Draft engine: do not inherit scoped certification for ephemeral-only core."
+  - id: ENG-0003
+    name: Civil Date Recurrence
+    family: automation
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/data/GOLDEN_CIVIL_DATE_RECURRENCE_ENGINE_v1.txt
+    functions: [date_recurrence]
+    suggested_consumers: [Anna-Diary, Notes-Ecosistema]
+    restrictions: "Core describes copy-ready Golden; this registry entry itself is a pointer, not a second certified implementation."
+  - id: ENG-0004
+    name: Explainable Recommendation
+    family: automation
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/data/GOLDEN_EXPLAINABLE_RECOMMENDATION_ENGINE_v1_DRAFT.txt
+    functions: [rule_scoring, recommendation_explanation]
+    suggested_consumers: [Notes-Ecosistema, Anna-Diary]
+    restrictions: "Candidate in Core; requires consumer-specific validation."
+  - id: ENG-0005
+    name: Local Rules Automation
+    family: automation
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/data/GOLDEN_LOCAL_RULES_AUTOMATION_ENGINE_v1_DRAFT.txt
+    functions: [local_automation, deterministic_rules]
+    suggested_consumers: [Notes-Ecosistema, Anna-Diary]
+    restrictions: "Draft reference; no independent consumer claim."
+  - id: ENG-0006
+    name: Infinite Canvas and Ink
+    family: graphics
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/ui/GOLDEN_INFINITE_CANVAS_INK_ENGINE_v1_DRAFT.txt
+    functions: [canvas_viewport, ink]
+    suggested_consumers: [ArtDrift, Notes-Ecosistema]
+    restrictions: "Draft; no blanket claim about UI integration."
+  - id: ENG-0007
+    name: Spatial Clustering
+    family: geo-spatial
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/data/GOLDEN_SPATIAL_CLUSTERING_ENGINE_v1_DRAFT.txt
+    functions: [point_clustering]
+    suggested_consumers: [TrailPath]
+    restrictions: "Draft; no consumer integration implied."
+  - id: ENG-0008
+    name: GPX Interoperability
+    family: geo-spatial
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/data/GOLDEN_GPX_INTEROPERABILITY_ENGINE_v1_DRAFT.txt
+    functions: [gpx_parsing, gpx_preview]
+    suggested_consumers: [TrailPath]
+    restrictions: "Do not conflate full interoperability with separately scoped read-only-preview Golden."
+  - id: ENG-0009
+    name: Bounded Parallel Hashing
+    family: system-performance
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: golden/data/GOLDEN_BOUNDED_PARALLEL_HASHING_v1_DRAFT.txt
+    functions: [bounded_hashing]
+    suggested_consumers: [Android-Omni-Cleaner, AppLab]
+    restrictions: "Draft; test hardware I/O and memory budgets before adoption."
+  - id: ENG-0010
+    name: Semantic QA
+    family: ai
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-Core
+    canonical_path: capability/SEMANTIC_QA_ENGINE_v1.md
+    functions: [translation_semantic_checks, editorial_anomaly_triage]
+    suggested_consumers: [World-Days, Cooking-Anime]
+    restrictions: "Candidate process, not device Tiny AI; source and factual reviews remain separate."
