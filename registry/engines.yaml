@@ -104,7 +104,7 @@ engines:
     functions: [translation_semantic_checks, editorial_anomaly_triage]
     suggested_consumers: [World-Days, Cooking-Anime]
     restrictions: "Candidate process, not device Tiny AI; source and factual reviews remain separate."
-- id: ENG-0011
+  - id: ENG-0011
     name: MuPDF
     family: documents
     kind: third_party
