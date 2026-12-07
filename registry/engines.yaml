@@ -104,3 +104,53 @@ engines:
     functions: [translation_semantic_checks, editorial_anomaly_triage]
     suggested_consumers: [World-Days, Cooking-Anime]
     restrictions: "Candidate process, not device Tiny AI; source and factual reviews remain separate."
+- id: ENG-0011
+    name: MuPDF
+    family: documents
+    kind: third_party
+    status: REFERENCE
+    upstream: https://github.com/ArtifexSoftware/mupdf
+    source_reference: https://mupdf.readthedocs.io/en/latest/
+    functions: [pdf_rendering, pdf_text_extraction, pdf_processing]
+    suggested_consumers: [PDF-Pocket-Tools, AppLab]
+    restrictions: "AGPL or commercial licensing; do not bundle in proprietary apps without legal clearance; Android alternatives and size unmeasured."
+  - id: ENG-0012
+    name: libvips
+    family: graphics
+    kind: third_party
+    status: REFERENCE
+    upstream: https://github.com/libvips/libvips
+    source_reference: https://www.libvips.org/
+    functions: [image_resizing, image_conversion, batch_image_processing]
+    suggested_consumers: [FrameLab, ArtDrift, AppLab]
+    restrictions: "LGPL-2.1-or-later core; exact format dependencies and binary distribution need individual checks; Android size unmeasured."
+  - id: ENG-0013
+    name: whisper.cpp
+    family: ai
+    kind: third_party
+    status: REFERENCE
+    upstream: https://github.com/ggml-org/whisper.cpp
+    source_reference: https://github.com/ggml-org/whisper.cpp
+    functions: [local_speech_recognition, audio_transcription]
+    suggested_consumers: [Notes-Ecosistema, Anna-Diary]
+    restrictions: "MIT runtime reported upstream; model files/weights and download rights have separate provenance, licenses, RAM and size; no mobile benchmark."
+  - id: ENG-0014
+    name: ONNX Runtime
+    family: ai
+    kind: third_party
+    status: REFERENCE
+    upstream: https://github.com/microsoft/onnxruntime
+    source_reference: https://onnxruntime.ai/docs/tutorials/mobile/
+    functions: [on_device_model_inference, model_execution]
+    suggested_consumers: [Notes-Ecosistema, FrameLab, AppLab]
+    restrictions: "Inference runtime is not an AI model; audit execution providers, operators, transitive licenses, weights and mobile binary footprint."
+  - id: ENG-0015
+    name: ExifTool
+    family: system-performance
+    kind: third_party
+    status: REFERENCE
+    upstream: https://github.com/exiftool/exiftool
+    source_reference: https://exiftool.sourceforge.net/
+    functions: [media_metadata_read, media_metadata_write]
+    suggested_consumers: [FrameLab, Android-Omni-Cleaner, AppLab]
+    restrictions: "Perl-based tooling with Perl Artistic/GPL licensing; Android embedded runtime feasibility and metadata-write safety unverified."
