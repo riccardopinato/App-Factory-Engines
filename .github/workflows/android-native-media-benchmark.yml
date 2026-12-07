@@ -1,0 +1,54 @@
+name: Android native media baseline (emulator only)
+on:
+  pull_request:
+    paths:
+      - "benchmarks/android-native/**"
+      - ".github/workflows/android-native-media-benchmark.yml"
+  workflow_dispatch:
+jobs:
+  native-emulator:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Install FFmpeg fixture generator on host
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Generate Android synthetic test asset (no user media)
+        run: |
+          mkdir -p benchmarks/android-native/app/src/androidTest/assets
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=size=640x360:rate=30 -t 5 -c:v libx264 -preset veryfast -pix_fmt yuv420p benchmarks/android-native/app/src/androidTest/assets/fixture.mp4
+          sha256sum benchmarks/android-native/app/src/androidTest/assets/fixture.mp4 | tee native-fixture-sha256.txt
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json benchmarks/android-native/app/src/androidTest/assets/fixture.mp4 > native-fixture-metadata.json
+      - name: Android emulator instrumentation
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          script: |
+            adb logcat -c
+            gradle -p benchmarks/android-native --no-daemon :app:connectedDebugAndroidTest
+            adb logcat -d -s ENGINE_NATIVE_BENCH:I '*:S' | tee native-emulator-results.log
+            grep 'RESULT scope=ANDROID_EMULATOR_NATIVE_ONLY' native-emulator-results.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-native-media-baseline
+          path: |
+            native-emulator-results.log
+            native-fixture-sha256.txt
+            native-fixture-metadata.json
+            benchmarks/android-native/app/build/outputs/androidTest-results/**
+          if-no-files-found: warn
