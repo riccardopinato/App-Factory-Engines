@@ -10,11 +10,11 @@ ALLOWED = {"ai", "media", "search-data", "geo-spatial", "automation", "documents
 
 def main() -> int:
     data = REGISTRY.read_text(encoding="utf-8")
-    ids = re.findall(r"^  - id: (ENG-\\d{4})$", data, re.M)
+    ids = re.findall(r"^  - id: (ENG-\d{4})$", data, re.M)
     names = re.findall(r"^    name: (.+)$", data, re.M)
     families = re.findall(r"^    family: (.+)$", data, re.M)
     statuses = re.findall(r"^    status: (.+)$", data, re.M)
-    upstream = re.findall(r"^    upstream: (https://[^\\s]+)$", data, re.M)
+    upstream = re.findall(r"^    upstream: (https://[^\s]+)$", data, re.M)
     checks = [
         (bool(ids), "registry has entries"),
         (len(ids) == len(set(ids)), "engine IDs are unique"),
