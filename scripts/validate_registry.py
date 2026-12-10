@@ -52,9 +52,36 @@ def main() -> int:
                     and bool(entry["test_paths"])
                     and isinstance(entry.get("open_gates"), list)
                     and bool(entry["open_gates"])
-                    and entry.get("evidence_level", "").startswith("E2_")
+                    and (entry.get("evidence_level", "").startswith("E2_")
+                         or entry.get("evidence_level") == "E3_EXACT_HEAD_CI_SCOPED_UNPROMOTED")
                     and (crosswalk in ids or crosswalk.endswith("_NO_NEW_ENG"))
                 )
+            for entry in entries:
+                if entry.get("evidence_level") != "E3_EXACT_HEAD_CI_SCOPED_UNPROMOTED":
+                    continue
+                proof = entry.get("exact_source_ci") or {}
+                run = proof.get("run_url") or ""
+                valid_entries = valid_entries and (
+                    proof.get("tested_source_sha") == entry.get("source_sha")
+                    and proof.get("conclusion") == "success"
+                    and proof.get("physical_device") is False
+                    and bool(re.fullmatch(
+                        r"https://github[.]com/riccardopinato/[A-Za-z0-9._-]+/actions/runs/[0-9]+",
+                        run))
+                    and isinstance(proof.get("test_paths"), list)
+                    and bool(proof.get("test_paths"))
+                    and isinstance(proof.get("covered_scope"), str)
+                    and bool(proof.get("covered_scope"))
+                )
+                consumer_proof = entry.get("consumer_ci")
+                if consumer_proof:
+                    valid_entries = valid_entries and (
+                        consumer_proof.get("repo") == entry.get("consumer_repo")
+                        and consumer_proof.get("consumer_source_sha") == entry.get("consumer_sha")
+                        and consumer_proof.get("consumed_core_git_sha") == entry.get("consumer_git_pin")
+                        and consumer_proof.get("certified_e5") is False
+                        and consumer_proof.get("source_version_matches_art_head") is False
+                    )
             checks.append((bool(valid_header), candidate.name + ": intake not certification"))
             checks.append((bool(valid_entries), candidate.name + ": SHA, dedup and E2 evidence contract"))
         except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
