@@ -1,7 +1,7 @@
 schema_version: 1
 registry_kind: reference_index
-factory_baseline_sha: 814302aedbe1c2de8b7890b7a901ecb7211ef47e
-last_reviewed: "2026-12-07"
+factory_baseline_sha: 24971bfc4913d4d9be399c138185fb089e30c970
+last_reviewed: "2026-12-10"
 engines:
   - id: ENG-0001
     name: FFmpeg
@@ -154,3 +154,25 @@ engines:
     functions: [media_metadata_read, media_metadata_write]
     suggested_consumers: [FrameLab, Android-Omni-Cleaner, AppLab]
     restrictions: "Perl-based tooling with Perl Artistic/GPL licensing; Android embedded runtime feasibility and metadata-write safety unverified."
+  - id: ENG-0016
+    name: Bounded Local Album Pager
+    family: graphics
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/GalleryDrift
+    source_reference: https://github.com/riccardopinato/GalleryDrift/blob/f8b19a5669c3149a60ffd0de04ec7c54aa588c60/lib/services/album_pager.dart
+    canonical_evidence: https://github.com/riccardopinato/GalleryDrift/blob/f8b19a5669c3149a60ffd0de04ec7c54aa588c60/test/album_pager_test.dart
+    functions: [bounded_album_pagination, speculative_next_page_prefetch, retry_and_eviction]
+    suggested_consumers: [GalleryDrift, FrameLab, ArtDrift]
+    restrictions: "Source and tests visible, not executed or E3 in this intake. Gallery-only private MediaStore adapter/cache stays outside shared Drift Core. App-specific permission/thumbnail/redaction tests required."
+  - id: ENG-0017
+    name: TinyAI Flutter Android Local Runtime Bridges
+    family: ai
+    kind: internal_reference
+    status: REFERENCE
+    upstream: https://github.com/riccardopinato/App-Factory-AI-Models
+    source_reference: https://github.com/riccardopinato/App-Factory-AI-Models/tree/9c0f41a4df24a8bd593cbedf4c6fe60c00498c1f/adapters/flutter
+    canonical_evidence: https://github.com/riccardopinato/App-Factory-AI-Models/blob/9c0f41a4df24a8bd593cbedf4c6fe60c00498c1f/registry/MODELS.json
+    functions: [on_device_litert_inference, fasttext_native_bridge, offline_audio_vad]
+    suggested_consumers: [Notes-Ecosistema, World-Days, FrameLab, GalleryDrift]
+    restrictions: "Internal source adapters and 40 narrowly Linux-E3 models are not E4 Android, E5 consumer, rights clearance or a lightweight release APK. Inference/runtime, APK delta, licenses and physical QA must be model-specific."
