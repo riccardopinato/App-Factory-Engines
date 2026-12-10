@@ -13,6 +13,10 @@ Registry and engineering workspace for **reusable local engines**, algorithms, m
 
 ## Inventory
 
+## E3 scoped CI evidence — 10 December 2026
+
+[**Verified ArtDrift/AlbumPager exact-head runs**](docs/DONOR_E3_SCOPED_CI_2026-12-10.md) on two source HEADs. Evidence applies only to proven Dart/core tests; donor registry and engine status remain unpromoted. Gallery pins an older shared Core SHA, not current Art HEAD.
+
 ## Donor reference intake — 10 December 2026
 
 [**Scoped candidate dossier**](docs/DONOR_CANDIDATES_2026-12-10.md) · [Machine-readable candidate register](registry/donor_candidates_2026-12-10.json). Two added references, `ENG-0016` bounded AlbumPager and `ENG-0017` TinyAI Android bridges; 17 entries, **all `REFERENCE`**. Existing ArtDrift shared Drift Core and AppLab Store P2 are crosswalked, not cloned or certified. [PR #4](https://github.com/riccardopinato/App-Factory-Engines/pull/4).
