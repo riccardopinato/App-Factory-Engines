@@ -13,6 +13,10 @@ Registry and engineering workspace for **reusable local engines**, algorithms, m
 
 ## Inventory
 
+## Donor reference intake — 10 December 2026
+
+[**Scoped candidate dossier**](docs/DONOR_CANDIDATES_2026-12-10.md) · [Machine-readable candidate register](registry/donor_candidates_2026-12-10.json). Two added references, `ENG-0016` bounded AlbumPager and `ENG-0017` TinyAI Android bridges; 17 entries, **all `REFERENCE`**. Existing ArtDrift shared Drift Core and AppLab Store P2 are crosswalked, not cloned or certified. [PR #4](https://github.com/riccardopinato/App-Factory-Engines/pull/4).
+
 See [registry/engines.yaml](registry/engines.yaml), [docs/ENGINE_CONTRACT.md](docs/ENGINE_CONTRACT.md) and [docs/ADMISSION_PROCESS.md](docs/ADMISSION_PROCESS.md).
 
 Categories: `ai`, `media`, `search-data`, `geo-spatial`, `automation`, `documents`, `system-performance`, `graphics`.
