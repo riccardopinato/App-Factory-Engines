@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "record_type": "INTERNAL_DONOR_INTAKE_NOT_CERTIFICATION",
+  "updated_at": "2026-12-10",
+  "factory_baseline_sha": "24971bfc4913d4d9be399c138185fb089e30c970",
+  "engine_registry_state": "REFERENCE_ONLY",
+  "core_donor_registry_mutated": false,
+  "ci_executed_by_this_intake": false,
+  "device_tested": false,
+  "entries": [
+    {
+      "id": "DRIFT-CANVAS",
+      "crosswalk_engine": "ENG-0006",
+      "name": "Shared Drift Core bounded canvas",
+      "repo": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+      "source_sha": "dac4e9267dcecb5ebc0d7c22605f42030536c709",
+      "source_paths": [
+        "packages/drift_core/lib/drift_core.dart",
+        "packages/drift_core/README.md"
+      ],
+      "test_paths": [
+        "packages/drift_core/test/drift_core_test.dart"
+      ],
+      "consumer_repo": "riccardopinato/GalleryDrift",
+      "consumer_sha": "f8b19a5669c3149a60ffd0de04ec7c54aa588c60",
+      "consumer_git_pin": "564396436d7b6d185b1bcf219ff7d00735b2b91d",
+      "evidence_level": "E2_SOURCE_AND_TEST_PRESENT_NOT_EXECUTED",
+      "proposed_scope": "bounded tile world, pan/pinch, camera persistence; separate Art and local-photo adapters",
+      "open_gates": [
+        "Verify Art/consumer exact-head CI and pin-to-source compatibility",
+        "Check owner rights/consumer license",
+        "No private Gallery media bytes in shared core",
+        "Device performance and 180-tile bound"
+      ]
+    },
+    {
+      "id": "GALLERY-PAGER",
+      "crosswalk_engine": "ENG-0016",
+      "name": "Bounded Local AlbumPager",
+      "repo": "riccardopinato/GalleryDrift",
+      "source_sha": "f8b19a5669c3149a60ffd0de04ec7c54aa588c60",
+      "source_paths": [
+        "lib/services/album_pager.dart",
+        "lib/services/gallery_thumbnail_cache.dart"
+      ],
+      "test_paths": [
+        "test/album_pager_test.dart"
+      ],
+      "evidence_level": "E2_SOURCE_AND_TEST_PRESENT_NOT_EXECUTED",
+      "proposed_scope": "lazy indexed album reads, bounded page prefetch/retry, private thumbnail cache as separate gallery-only adapter",
+      "open_gates": [
+        "Run exact-head Dart tests and CI",
+        "Validate MediaStore/OEM permissions and full-memory bound on device",
+        "Do not share personal photo data with ArtDrift/public catalog",
+        "No broad feature parity claim from pager tests"
+      ]
+    },
+    {
+      "id": "TINYAIBRIDGE",
+      "crosswalk_engine": "ENG-0017",
+      "name": "TinyAI Flutter Android native bridges",
+      "repo": "riccardopinato/App-Factory-AI-Models",
+      "source_sha": "9c0f41a4df24a8bd593cbedf4c6fe60c00498c1f",
+      "source_paths": [
+        "adapters/flutter/tinyai_bridge/README.md",
+        "adapters/flutter/tinyai_fasttext/README.md",
+        "adapters/flutter/tinyai_silero_vad"
+      ],
+      "test_paths": [
+        "tests/test_tinyai_flutter_native_bridge.py",
+        "tests/test_tinyai_fasttext_native_adapter.py",
+        "tests/test_tinyai_silero_vad_plugin.py"
+      ],
+      "evidence_level": "E2_ADAPTER_SOURCE_AND_TEST_PRESENT_E3_ONLY_MODEL_SCOPES",
+      "proposed_scope": "optional per-model and per-consumer Flutter Android adapter, no universal packaged runtime",
+      "open_gates": [
+        "Verify source exact-head CI for adapter and selected model",
+        "Model/license provenance per weight; commercial distribution approval",
+        "Measure exact ARM64 release delta and memory usage",
+        "E4 Android device and E5 consumer separately; no blanket promotion"
+      ]
+    },
+    {
+      "id": "APPLAB-STORE-P2",
+      "crosswalk_engine": "STORE_RELEASE_READINESS_100_V1_NO_NEW_ENG",
+      "name": "AppLab source-only release orchestration",
+      "repo": "riccardopinato/AppLab",
+      "source_sha": "d6a8a80bb6c3fd32400c298de7b9488e57414dcf",
+      "source_paths": [
+        "scripts/p2_closure.py",
+        "scripts/store_operations.py",
+        "integration/store-readiness/apps.json"
+      ],
+      "test_paths": [
+        "tests/store_readiness/test_p2_closure.py"
+      ],
+      "evidence_level": "E2_SOURCE_AND_TEST_PRESENT_NOT_VERIFIED_THIS_WAVE",
+      "proposed_scope": "generation of app-specific owner handoff and source-bound 14 gate worklists, never Store certification",
+      "open_gates": [
+        "PR #256 existing source resync and exact-head checks",
+        "Release Kit and Store Golden already own the process; no duplicate engine or CAP",
+        "Owner/physical/Store independent evidence remains required"
+      ]
+    }
+  ]
+}
