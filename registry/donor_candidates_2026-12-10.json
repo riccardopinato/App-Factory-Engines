@@ -24,14 +24,42 @@
       "consumer_repo": "riccardopinato/GalleryDrift",
       "consumer_sha": "f8b19a5669c3149a60ffd0de04ec7c54aa588c60",
       "consumer_git_pin": "564396436d7b6d185b1bcf219ff7d00735b2b91d",
-      "evidence_level": "E2_SOURCE_AND_TEST_PRESENT_NOT_EXECUTED",
+      "evidence_level": "E3_EXACT_HEAD_CI_SCOPED_UNPROMOTED",
       "proposed_scope": "bounded tile world, pan/pinch, camera persistence; separate Art and local-photo adapters",
       "open_gates": [
-        "Verify Art/consumer exact-head CI and pin-to-source compatibility",
+        "Before E5 or latest-core consumer claim, update Gallery Git pin to current tested core SHA and execute independent exact-head CI; do not silently update app",
         "Check owner rights/consumer license",
         "No private Gallery media bytes in shared core",
         "Device performance and 180-tile bound"
-      ]
+      ],
+      "exact_source_ci": {
+        "run_url": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/48313495499",
+        "run_event": "push",
+        "tested_source_sha": "dac4e9267dcecb5ebc0d7c22605f42030536c709",
+        "job": "android",
+        "test_command": "cd packages/drift_core && flutter test",
+        "test_paths": [
+          "packages/drift_core/test/drift_core_test.dart",
+          "packages/drift_core/test/fasttrack_source_aspect_world_test.dart",
+          "packages/drift_core/test/museum_optional_controls_test.dart",
+          "packages/drift_core/test/optional_world_start_test.dart"
+        ],
+        "conclusion": "success",
+        "covered_scope": "deterministic bounded layout, tile culling priority, auto pan, camera retention, source-agnostic canvas, original aspect opt-in",
+        "physical_device": false,
+        "source_label": "E3 internal Core package at ArtDrift HEAD only"
+      },
+      "consumer_ci": {
+        "repo": "riccardopinato/GalleryDrift",
+        "consumer_source_sha": "f8b19a5669c3149a60ffd0de04ec7c54aa588c60",
+        "run_url": "https://github.com/riccardopinato/GalleryDrift/actions/runs/48514621838",
+        "conclusion": "success",
+        "consumed_core_git_sha": "564396436d7b6d185b1bcf219ff7d00735b2b91d",
+        "source_version_matches_art_head": false,
+        "physical_device": false,
+        "certified_e5": false,
+        "scope": "GalleryDrift CI tested pinned historical Drift Core, not the current ArtDrift main core commit"
+      }
     },
     {
       "id": "GALLERY-PAGER",
@@ -46,14 +74,28 @@
       "test_paths": [
         "test/album_pager_test.dart"
       ],
-      "evidence_level": "E2_SOURCE_AND_TEST_PRESENT_NOT_EXECUTED",
+      "evidence_level": "E3_EXACT_HEAD_CI_SCOPED_UNPROMOTED",
       "proposed_scope": "lazy indexed album reads, bounded page prefetch/retry, private thumbnail cache as separate gallery-only adapter",
       "open_gates": [
-        "Run exact-head Dart tests and CI",
+        "Verify independent consumer extraction/import tests before claiming reusable E5 and registry CERTIFIED_GOLDEN",
         "Validate MediaStore/OEM permissions and full-memory bound on device",
         "Do not share personal photo data with ArtDrift/public catalog",
         "No broad feature parity claim from pager tests"
-      ]
+      ],
+      "exact_source_ci": {
+        "run_url": "https://github.com/riccardopinato/GalleryDrift/actions/runs/48514621838",
+        "run_event": "push",
+        "tested_source_sha": "f8b19a5669c3149a60ffd0de04ec7c54aa588c60",
+        "job": "android",
+        "test_command": "flutter test",
+        "test_paths": [
+          "test/album_pager_test.dart"
+        ],
+        "conclusion": "success",
+        "covered_scope": "bounded final page, >800 order/paging, cache retry after errors, prefetch bounds, seed and retainNear",
+        "physical_device": false,
+        "source_label": "E3 local source/CI: pure Dart AlbumPager only"
+      }
     },
     {
       "id": "TINYAIBRIDGE",
@@ -102,5 +144,8 @@
         "Owner/physical/Store independent evidence remains required"
       ]
     }
-  ]
+  ],
+  "evidence_reviewed_at": "2026-12-10",
+  "no_unregistered_donor_promotions": true,
+  "next_gate": "Formal donor admission requires Core authority; all Engines remain REFERENCE"
 }
