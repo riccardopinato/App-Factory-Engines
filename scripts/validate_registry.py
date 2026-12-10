@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-free checks for the engine registry schema (not engine certification)."""
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -23,6 +24,42 @@ def main() -> int:
         (all(s == "REFERENCE" for s in statuses), "bootstrap entries are not falsely certified"),
         (ids == [f"ENG-{i:04d}" for i in range(1, len(ids) + 1)], "IDs consecutive in initial registry"),
     ]
+
+    candidates = sorted((ROOT / "registry").glob("donor_candidates_*.json"))
+    for candidate in candidates:
+        try:
+            intake = json.loads(candidate.read_text(encoding="utf-8"))
+            entries = intake.get("entries", [])
+            valid_header = (
+                intake.get("schema_version") == 1
+                and intake.get("record_type") == "INTERNAL_DONOR_INTAKE_NOT_CERTIFICATION"
+                and intake.get("engine_registry_state") == "REFERENCE_ONLY"
+                and intake.get("core_donor_registry_mutated") is False
+                and intake.get("ci_executed_by_this_intake") is False
+                and intake.get("device_tested") is False
+                and isinstance(entries, list) and bool(entries)
+            )
+            identifiers = [e.get("id") for e in entries]
+            valid_entries = valid_header and len(identifiers) == len(set(identifiers))
+            for entry in entries:
+                src = entry.get("source_sha", "")
+                crosswalk = entry.get("crosswalk_engine", "")
+                valid_entries = valid_entries and (
+                    bool(re.fullmatch(r"[0-9a-f]{40}", src))
+                    and isinstance(entry.get("source_paths"), list)
+                    and bool(entry["source_paths"])
+                    and isinstance(entry.get("test_paths"), list)
+                    and bool(entry["test_paths"])
+                    and isinstance(entry.get("open_gates"), list)
+                    and bool(entry["open_gates"])
+                    and entry.get("evidence_level", "").startswith("E2_")
+                    and (crosswalk in ids or crosswalk.endswith("_NO_NEW_ENG"))
+                )
+            checks.append((bool(valid_header), candidate.name + ": intake not certification"))
+            checks.append((bool(valid_entries), candidate.name + ": SHA, dedup and E2 evidence contract"))
+        except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+            checks.append((False, candidate.name + ": malformed intake " + str(exc)))
+
     for okay, description in checks:
         print(("PASS" if okay else "FAIL") + " " + description)
     return 0 if all(okay for okay, _ in checks) else 1
